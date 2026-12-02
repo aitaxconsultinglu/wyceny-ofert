@@ -10,7 +10,9 @@ import { KORZEN, adresAplikacji } from './cli.mjs'
 const env = Object.fromEntries(
   readFileSync(join(KORZEN, '.env'), 'utf8').split('\n').filter((l) => l.includes('=')).map((l) => [l.slice(0, l.indexOf('=')), l.slice(l.indexOf('=') + 1).trim()]),
 )
-const email = (process.argv.slice(2).find((a) => a.includes('@')) ?? 'aitaxconsultinglu@gmail.com').toLowerCase()
+// Adres z argumentu albo z ADMIN_EMAIL w lokalnym .env - nigdy wpisany w kod (repo jest publiczne).
+const email = (process.argv.slice(2).find((a) => a.includes('@')) ?? env.ADMIN_EMAIL ?? '').toLowerCase()
+if (!email) throw new Error('Podaj adres administratora: node scripts/utworz-administratora.mjs adres@domena [--reset] albo ADMIN_EMAIL w .env')
 const reset = process.argv.includes('--reset')
 const db = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } })
 

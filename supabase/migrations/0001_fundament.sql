@@ -29,8 +29,8 @@ create table public.uprawnienia_startowe (
   widzi_marze boolean not null default false,
   chroniony   boolean not null default false
 );
-insert into public.uprawnienia_startowe (email, nazwa, rola, widzi_marze, chroniony)
-values ('aitaxconsultinglu@gmail.com', 'Administrator', 'administrator', true, true);
+-- Konto administratora dopisuje sie recznie w bazie albo skryptem
+-- scripts/utworz-administratora.mjs (adres nie trafia do publicznego repo).
 
 -- --- Funkcje uprawnień (używane w RLS) -----------------------------------------
 create function public.moja_rola() returns public.rola_uzytkownika
